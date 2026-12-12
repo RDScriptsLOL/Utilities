@@ -659,65 +659,69 @@ function SetDeathHints(entityTable)
 end
 
 function DamagePlayer(entityTable)
-	local config = entityTable.Config
-	if config.Damage.Enabled then   
-		if localHum.Health > 0 and not PlayerIsProtected() then 
-			local deathAchievement = config.Achievements.Death
-			if config.Damage.Amount == math.huge then 
-				UnlockAchievement(deathAchievement, "Death", config)
-				SetDeathHints(entityTable)
-				if replicatesignal then
-					replicatesignal(localPlayer.Kill)
-				else 
-					localHum.Health = 0
-					localPlayer:SetAttribute("Alive", false)
+	local Invincibility = localChar:GetAttribute("Invincibility")
+
+	if not Invincibility then
+		local config = entityTable.Config
+		if config.Damage.Enabled then   
+			if localHum.Health > 0 and not PlayerIsProtected() then 
+				local deathAchievement = config.Achievements.Death
+				if config.Damage.Amount == math.huge then 
+					UnlockAchievement(deathAchievement, "Death", config)
+					SetDeathHints(entityTable)
+					if replicatesignal then
+						replicatesignal(localPlayer.Kill)
+					else 
+						localHum.Health = 0
+						localPlayer:SetAttribute("Alive", false)
+					end
+					task.spawn(entityTable.RunCallback, entityTable, "OnDamagePlayer", 0, 0, false)
+				elseif config.Damage.Amount > 0 then 
+					local newHealth
+					local newMaxHealth
+					if config.Damage.Random.Enabled then 
+						if config.Damage.MaxHealth then 
+							local randomPercent = math.random(config.Damage.Random.Min, config.Damage.Random.Max) / 100
+							newMaxHealth = localHum.MaxHealth * (1 - randomPercent)
+						else 
+							local randomPercent = math.random(config.Damage.Random.Min, config.Damage.Random.Max) / 100
+							newHealth = localHum.Health - (localHum.MaxHealth * randomPercent)
+						end
+					elseif config.Damage.MaxHealth then
+						newMaxHealth = localHum.MaxHealth - (localHum.MaxHealth * (config.Damage.Amount / 100))
+					else 
+						newHealth = localHum.Health - (localHum.MaxHealth * (config.Damage.Amount / 100))
+					end
+					if config.Damage.MaxHealth then
+						if newMaxHealth > 0  then 
+							localHum.MaxHealth = newMaxHealth
+						else
+							UnlockAchievement(deathAchievement, "Death", config)
+							SetDeathHints(entityTable)
+							if replicatesignal then 
+								replicatesignal(localPlayer.Kill)
+							else 
+								localHum.Health = 0
+								localPlayer:SetAttribute("Alive", false)
+							end
+						end
+					else 
+						if newHealth > 0 then 
+							localHum.Health = newHealth
+						else
+							UnlockAchievement(deathAchievement, "Death", config)
+							SetDeathHints(entityTable)
+							if replicatesignal then 
+								replicatesignal(localPlayer.Kill)
+							else 
+								localHum.Health = 0
+								localPlayer:SetAttribute("Alive", false)
+							end
+						end
+					end
 				end
 				task.spawn(entityTable.RunCallback, entityTable, "OnDamagePlayer", 0, 0, false)
-			elseif config.Damage.Amount > 0 then 
-				local newHealth
-				local newMaxHealth
-				if config.Damage.Random.Enabled then 
-					if config.Damage.MaxHealth then 
-						local randomPercent = math.random(config.Damage.Random.Min, config.Damage.Random.Max) / 100
-						newMaxHealth = localHum.MaxHealth * (1 - randomPercent)
-					else 
-						local randomPercent = math.random(config.Damage.Random.Min, config.Damage.Random.Max) / 100
-						newHealth = localHum.Health - (localHum.MaxHealth * randomPercent)
-					end
-				elseif config.Damage.MaxHealth then
-					newMaxHealth = localHum.MaxHealth - (localHum.MaxHealth * (config.Damage.Amount / 100))
-				else 
-					newHealth = localHum.Health - (localHum.MaxHealth * (config.Damage.Amount / 100))
-				end
-				if config.Damage.MaxHealth then
-					if newMaxHealth > 0  then 
-						localHum.MaxHealth = newMaxHealth
-					else
-						UnlockAchievement(deathAchievement, "Death", config)
-						SetDeathHints(entityTable)
-						if replicatesignal then 
-							replicatesignal(localPlayer.Kill)
-						else 
-							localHum.Health = 0
-							localPlayer:SetAttribute("Alive", false)
-						end
-					end
-				else 
-					if newHealth > 0 then 
-						localHum.Health = newHealth
-					else
-						UnlockAchievement(deathAchievement, "Death", config)
-						SetDeathHints(entityTable)
-						if replicatesignal then 
-							replicatesignal(localPlayer.Kill)
-						else 
-							localHum.Health = 0
-							localPlayer:SetAttribute("Alive", false)
-						end
-					end
-				end
 			end
-			task.spawn(entityTable.RunCallback, entityTable, "OnDamagePlayer", 0, 0, false)
 		end
 	end
 end

@@ -1,115 +1,197 @@
 {
-    "Hardcore": [
-        {
+    "Mode": {
+        "Hardcore": [
+            {
+                "Color": [
+                    255,
+                    255,
+                    255
+                ],
+                "Multiple": {
+                    "Official": {
+                        "Creater": {
+                            "Noonie": {
+                                "Task": [
+                                    "Owner"
+                                ],
+                                "Color": [
+                                    223,
+                                    0,
+                                    0
+                                ]
+                            },
+                            "Ping": {
+                                "Task": [
+                                    "Co-owner"
+                                ],
+                                "Color": [
+                                    0,
+                                    218,
+                                    105
+                                ]
+                            },
+                            "Flinch": {
+                                "Task": [
+                                    "Art Design"
+                                ],
+                                "Color": [
+                                    0,
+                                    212,
+                                    155
+                                ]
+                            },
+                            "vocapyxl": {
+                                "Task": [
+                                    "Game Owner"
+                                ],
+                                "Color": [
+                                    0,
+                                    189,
+                                    189
+                                ]
+                            },
+                            "Crookie": {
+                                "Task": [
+                                    "Logo Design"
+                                ],
+                                "Color": [
+                                    236,
+                                    205,
+                                    175
+                                ]
+                            }
+                        },
+                        "Id": [
+                            "0110001"
+                        ]
+                    },
+                    "Restarted": {
+                        "Creater": {
+                            "FOCUSED_LIGHT": {
+                                "Task": [
+                                    "Owner"
+                                ],
+                                "Color": [
+                                    255,
+                                    0,
+                                    0
+                                ]
+                            }
+                        },
+                        "Id": [
+                            "0110002"
+                        ]
+                    }
+                },
+                "Creater": {
+                    "Noonie": {
+                        "Task": [
+                            "Owner"
+                        ],
+                        "Color": [
+                            223,
+                            0,
+                            0
+                        ]
+                    },
+                    "Ping": {
+                        "Task": [
+                            "Co-owner"
+                        ],
+                        "Color": [
+                            0,
+                            218,
+                            105
+                        ]
+                    }
+                },
+                "NoRevive": false,
+                "NoAdminPanel": false,
+                "Id": [
+                    "0110000"
+                ]
+            }
+        ]
+    },
+    "Item": {},
+    "Theme": {
+        "Christmas": {
             "Color": [
                 255,
                 255,
                 255
             ],
-            "Multiple": {
-                "Official": {
-                    "Creater": {
-                        "Noonie": {
-                            "Task": [
-                                "Owner"
-                            ],
-                            "Color": [
-                                223,
-                                0,
-                                0
-                            ]
-                        },
-                        "Ping": {
-                            "Task": [
-                                "Co-owner"
-                            ],
-                            "Color": [
-                                0,
-                                218,
-                                105
-                            ]
-                        },
-                        "Flinch": {
-                            "Task": [
-                                "Art Design"
-                            ],
-                            "Color": [
-                                0,
-                                212,
-                                155
-                            ]
-                        },
-                        "vocapyxl": {
-                            "Task": [
-                                "Game Owner"
-                            ],
-                            "Color": [
-                                0,
-                                189,
-                                189
-                            ]
-                        },
-                        "Crookie": {
-                            "Task": [
-                                "Logo Design"
-                            ],
-                            "Color": [
-                                236,
-                                205,
-                                175
-                            ]
-                        }
-                    },
-                    "Id": [
-                        "0110001"
-                    ]
-                },
-                "Restarted": {
-                    "Creater": {
-                        "FOCUSED_LIGHT": {
-                            "Task": [
-                                "Owner"
-                            ],
-                            "Color": [
-                                255,
-                                0,
-                                0
-                            ]
-                        }
-                    },
-                    "Id": [
-                        "0110002"
-                    ]
-                }
-            },
+            "Icon": [
+                130847929830436
+            ],
             "Creater": {
-                "Noonie": {
+                "icherrykardes": {
                     "Task": [
                         "Owner"
                     ],
                     "Color": [
-                        223,
-                        0,
-                        0
-                    ]
-                },
-                "Ping": {
-                    "Task": [
-                        "Co-owner"
-                    ],
-                    "Color": [
-                        0,
-                        218,
-                        105
+                        255,
+                        255,
+                        255
                     ]
                 }
             },
-            "NoRevive": false,
-            "NoAdminPanel": false,
             "Id": [
-                "0110000"
+                "0310010"
+            ]
+        },
+        "Corroded": {
+            "Color": [
+                255,
+                85,
+                0
             ],
-            "Type": "Mode"
+            "Icon": [
+                93063843466118
+            ],
+            "Creater": {},
+            "Id": [
+                "0310020"
+            ]
+        },
+        "Mines": {
+            "Color": [
+                106,
+                106,
+                106
+            ],
+            "Icon": [
+                79046937606341
+            ],
+            "Creater": {
+                "icherrykardes": {
+                    "Task": [
+                        "Owner"
+                    ],
+                    "Color": [
+                        255,
+                        255,
+                        255
+                    ]
+                }
+            },
+            "Id": [
+                "0310030"
+            ]
+        },
+        "Rooms": {
+            "Color": [
+                255,
+                255,
+                255
+            ],
+            "Icon": [
+                94110020461647
+            ],
+            "Creater": {},
+            "Id": [
+                "0310040"
+            ]
         }
-    ]
+    }
 }

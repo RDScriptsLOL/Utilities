@@ -105,8 +105,8 @@
                         ]
                     }
                 },
-                "NoRevive": false,
-                "NoAdminPanel": false,
+                "NoRevive": true,
+                "NoAdminPanel": true,
                 "Id": [
                     "0110000"
                 ]
